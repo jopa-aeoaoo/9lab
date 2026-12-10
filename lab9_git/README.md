@@ -738,6 +738,13 @@ git log --oneline --graph --all
 Видно, что Git не смог сделать fast-forward и создал отдельный merge-коммит
 `Merge branch 'mybranch'`, у которого две родительские ветки.
 
+![Сообщение merge-коммита](screenshots/15-merge-message.png)
+
+Перед созданием merge-коммита Git сам готовит текст сообщения в файле
+`.git/MERGE_MSG`. На скриншоте этот файл открыт в редакторе `nano`; при
+желании сообщение можно изменить, а после сохранения и закрытия редактора
+слияние завершится коммитом с этим текстом.
+
 ## 18–19. Отправка
 
 ```bash
@@ -1020,10 +1027,12 @@ git log --oneline --graph --all
 | `screenshots/13-push.png` | `git push -u origin mybranch` и `git push -u origin master` |
 | `screenshots/14-restore-staged.png` | `git status` с файлом дважды, `git restore --staged sort.c`, `git status` |
 | `screenshots/15-merge-commit.png` | `git merge mybranch` и merge-коммит `Merge branch 'mybranch'` |
+| `screenshots/15-merge-message.png` | файл `.git/MERGE_MSG` с текстом сообщения merge-коммита |
 | `screenshots/16-mergesort-run.png` | `python3 mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]` |
 
-Всего 17 кадров (у шага 3 — два скриншота). Каждый покрывает один логический
-шаг задания; на скриншоте должны быть видны и сама команда, и её вывод.
+Всего 18 кадров (у шагов 3 и 15 — по два скриншота). Каждый покрывает один
+логический шаг задания; на скриншоте должны быть видны и сама команда,
+и её вывод.
 
 ---
 

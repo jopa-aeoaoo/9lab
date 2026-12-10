@@ -22,6 +22,7 @@
 | `13-push.png` | `git push -u origin mybranch` и `git push -u origin master`. |
 | `14-restore-staged.png` | `git status` с `sort.c` дважды, `git restore --staged sort.c`, `git status`. |
 | `15-merge-commit.png` | `git merge mybranch` и merge-коммит `Merge branch 'mybranch'`. |
+| `15-merge-message.png` | Файл `.git/MERGE_MSG` с текстом сообщения merge-коммита. |
 | `16-mergesort-run.png` | `python3 mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]`. |
 
 ## Как сделать скриншот
