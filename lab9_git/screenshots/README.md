@@ -8,7 +8,8 @@
 |------|-----------|
 | `01-status.png` | Первый `git status` в `lab9_git` и первый коммит с `README.md`. |
 | `02-log.png` | `git log` (или `git log --oneline`) в начале работы. |
-| `03-sort.png` | Созданный `sort.c`, `git status` (untracked), `git add`, `git status` (staged), `git commit`. |
+| `03-sort.png` | Созданный `sort.c` и `git status` (изменения файла). |
+| `03-sort-2.png` | `git log --oneline -- lab9_git/sort.c` — история изменений файла. |
 | `04-branches.png` | Страница GitHub с ветками `master`, `mybranch`, `branch1`, `Mergesort-Impl`. |
 | `05-files.png` | `file1.txt`, `file2.txt`, вывод `git diff mybranch master`. |
 | `06-diff-staged.png` | `git diff`, `git diff --staged` до и после `git add`. |

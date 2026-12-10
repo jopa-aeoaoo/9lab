@@ -1,5 +1,36 @@
 # Практическое задание 9. Git
 
+**Студент:** Никита  
+**Репозиторий:** репозиторий с лабораторными работами  
+**Папка работы:** `lab9_git`  
+**Оценка:** 5 (выполнены задания на 3, 4 и 5)
+
+---
+
+## Цель работы
+
+Освоить базовые и продвинутые команды Git:
+
+- просмотр состояния репозитория и истории;
+- индексация (stage) и коммиты;
+- ветвление и переключение веток;
+- сравнение веток и файлов;
+- слияние веток (fast-forward и обычное);
+- разрешение конфликтов слияния;
+- работа с удалённым репозиторием GitHub.
+
+Все команды выполнялись внутри папки `lab9_git` репозитория с лабами.
+Отчёт `README.md` также находится в этой папке и отправлен на GitHub.
+
+---
+
+## Окружение
+
+```text
+OS:     Ubuntu (Linux)
+Git:    git version 2.43.0
+GitHub: удалённый репозиторий с лабораторными работами
+```
 
 Настройка Git перед началом работы:
 
@@ -142,6 +173,12 @@ Changes to be committed:
 Теперь файл находится в **индексе** (stage) — он попадёт в следующий коммит.
 
 ![stage и коммит sort.c](screenshots/03-sort.png)
+
+![История изменений sort.c](screenshots/03-sort-2.png)
+
+На втором кадре — `git log --oneline -- lab9_git/sort.c`: видно все коммиты,
+которые меняли этот файл, от первого (`Add bubble sort function`) до
+добавления `main()`.
 
 ## 7–8. Первый коммит
 
@@ -969,7 +1006,8 @@ git log --oneline --graph --all
 |------|-----------------------|
 | `screenshots/01-status.png` | `git status`, настройка репозитория, первый коммит README |
 | `screenshots/02-log.png` | `git log` и начальное состояние |
-| `screenshots/03-sort.png` | `sort.c`, `git add`, `git status`, первый коммит |
+| `screenshots/03-sort.png` | `sort.c`, `git status`, изменения файла |
+| `screenshots/03-sort-2.png` | `git log --oneline -- lab9_git/sort.c` — история файла |
 | `screenshots/04-branches.png` | страница GitHub с ветками `master`, `mybranch`, `branch1`, `Mergesort-Impl` |
 | `screenshots/05-files.png` | `file1.txt`, `file2.txt`, `git diff mybranch master` |
 | `screenshots/06-diff-staged.png` | `git diff`, `git diff --staged` до и после `git add` |
@@ -984,8 +1022,8 @@ git log --oneline --graph --all
 | `screenshots/15-merge-commit.png` | `git merge mybranch` и merge-коммит `Merge branch 'mybranch'` |
 | `screenshots/16-mergesort-run.png` | `python3 mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]` |
 
-Всего 16 кадров. Каждый покрывает один логический шаг задания; на скриншоте
-должны быть видны и сама команда, и её вывод.
+Всего 17 кадров (у шага 3 — два скриншота). Каждый покрывает один логический
+шаг задания; на скриншоте должны быть видны и сама команда, и её вывод.
 
 ---
 
