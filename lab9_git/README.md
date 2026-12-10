@@ -297,6 +297,12 @@ git branch --show-current
 mybranch
 ```
 
+![Создание и переключение ветки](screenshots/11-branch-create.png)
+
+На скриншоте видно, как ветка создаётся (`git branch mybranch`), в списке
+появляется звёздочка у текущей ветки, затем выполняется переключение
+(`git switch mybranch`) и проверка имени текущей ветки.
+
 ## 6–7. Файл `file1.txt`
 
 ```bash
@@ -363,6 +369,12 @@ git log --oneline --graph --all
 
 Видно, что у веток разные коммиты после общего предка.
 
+![История всех веток](screenshots/12-log-graph.png)
+
+На скриншоте — `git log --oneline --graph --all`: видно, что после общего
+коммита история расходится на две линии (`master` и `mybranch`), а затем
+каждая ветка продолжается своим коммитом.
+
 ## 13–14. Переключение обратно на `mybranch`
 
 ```bash
@@ -407,7 +419,16 @@ git switch master
 git push -u origin master
 ```
 
+![Отправка веток на GitHub](screenshots/13-push.png)
+
+На скриншоте — вывод `git push -u origin mybranch` и `git push -u origin master`:
+видно, что Git создаёт удалённые ветки и связывает их с локальными
+(`branch 'mybranch' set up to track 'origin/mybranch'`).
+
 ![Ветки на GitHub](screenshots/04-branches.png)
+
+Страница GitHub подтверждает, что обе ветки действительно появились
+в удалённом репозитории.
 
 ---
 
@@ -508,6 +529,12 @@ git status
 ```
 
 После этого файл снова только в «Changes not staged for commit». Индексация отменена, сами изменения в файле сохранены.
+
+![Отмена индексации](screenshots/14-restore-staged.png)
+
+На скриншоте — `git status`, где `sort.c` показан дважды (в индексе и в
+рабочем каталоге), затем `git restore --staged sort.c` и повторный `git status`,
+в котором файл остался только как «изменённый, но не подготовленный».
 
 ## 15–16. Коммит
 
@@ -667,6 +694,12 @@ git log --oneline --graph --all
 * | 4b9eec7 Uppercase greeting
 ...
 ```
+
+![Слияние mybranch](screenshots/15-merge-commit.png)
+
+На скриншоте — вывод `git merge mybranch` и `git log --oneline --graph --all`.
+Видно, что Git не смог сделать fast-forward и создал отдельный merge-коммит
+`Merge branch 'mybranch'`, у которого две родительские ветки.
 
 ## 18–19. Отправка
 
@@ -863,6 +896,13 @@ python3 mergesort.py
 [0, 1, 2, 3, 4, 7]
 ```
 
+![Проверка mergesort.py](screenshots/16-mergesort-run.png)
+
+На скриншоте — запуск `python3 mergesort.py` после разрешения конфликта.
+Обе функции работают: `merge_sort2` сортирует `[3, 1, 2]` в `[1, 2, 3]`,
+а `merge_sort4` — `[4, 2, 0, 7, 1, 3]` в `[0, 1, 2, 3, 4, 7]`.
+Это доказывает, что в файле не осталось маркеров конфликта и код корректный.
+
 Фиксация разрешения конфликта:
 
 ```bash
@@ -930,13 +970,22 @@ git log --oneline --graph --all
 | `screenshots/01-status.png` | `git status`, настройка репозитория, первый коммит README |
 | `screenshots/02-log.png` | `git log` и начальное состояние |
 | `screenshots/03-sort.png` | `sort.c`, `git add`, `git status`, первый коммит |
-| `screenshots/04-branches.png` | `git push`, ветки `master` и `mybranch` на GitHub |
+| `screenshots/04-branches.png` | страница GitHub с ветками `master`, `mybranch`, `branch1`, `Mergesort-Impl` |
 | `screenshots/05-files.png` | `file1.txt`, `file2.txt`, `git diff mybranch master` |
-| `screenshots/06-diff-staged.png` | `git diff`, `git diff --staged`, `git restore --staged` |
-| `screenshots/07-ff-merge.png` | `git restore sort.c`, fast-forward merge |
+| `screenshots/06-diff-staged.png` | `git diff`, `git diff --staged` до и после `git add` |
+| `screenshots/07-ff-merge.png` | `git restore sort.c`, fast-forward merge, `cat greeting.txt` |
 | `screenshots/08-conflict-file.png` | конфликт в `file.txt`, маркеры и разрешение |
-| `screenshots/09-conflict-mergesort.png` | конфликт в `mergesort.py`, разрешение, запуск |
+| `screenshots/09-conflict-mergesort.png` | конфликт в `mergesort.py`, маркеры и разрешение |
 | `screenshots/10-final-log.png` | итоговый `git log --oneline --graph --all` |
+| `screenshots/11-branch-create.png` | `git branch mybranch`, `git branch`, `git switch mybranch`, `git branch --show-current` |
+| `screenshots/12-log-graph.png` | `git log --oneline --graph --all` — история разошлась на две ветки |
+| `screenshots/13-push.png` | `git push -u origin mybranch` и `git push -u origin master` |
+| `screenshots/14-restore-staged.png` | `git status` с файлом дважды, `git restore --staged sort.c`, `git status` |
+| `screenshots/15-merge-commit.png` | `git merge mybranch` и merge-коммит `Merge branch 'mybranch'` |
+| `screenshots/16-mergesort-run.png` | `python3 mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]` |
+
+Всего 16 кадров. Каждый покрывает один логический шаг задания; на скриншоте
+должны быть видны и сама команда, и её вывод.
 
 ---
 
