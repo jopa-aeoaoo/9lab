@@ -22,13 +22,13 @@ def merge_sort4(m):
         return sorted(m)
 
     middle = len(m) // 2
-    leftMiddle = middle // 2
-    rightMiddle = middle + leftMiddle
+    left_middle = middle // 2
+    right_middle = middle + left_middle
 
-    first = m[:leftMiddle]
-    second = m[leftMiddle:middle]
-    third = m[middle:rightMiddle]
-    last = m[rightMiddle:]
+    first = m[:left_middle]
+    second = m[left_middle:middle]
+    third = m[middle:right_middle]
+    last = m[right_middle:]
 
     first = merge_sort4(first)
     second = merge_sort4(second)
@@ -36,3 +36,8 @@ def merge_sort4(m):
     last = merge_sort4(last)
 
     return list(merge(first, second, third, last))
+
+
+if __name__ == "__main__":
+    print(merge_sort2([3, 1, 2]))
+    print(merge_sort4([4, 2, 0, 7, 1, 3]))
