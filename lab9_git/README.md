@@ -2,8 +2,8 @@
 Настройка Git перед началом работы:
 
 ```bash
-git config --global user.name "Nikita"
-git config --global user.email "nikita@example.com"
+git config --global user.name "jopa-aeoaoo"
+git config --global user.email "kn1509610@gmail.com"
 git config --global core.editor nano
 ```
 
@@ -20,7 +20,7 @@ git config --global --list
 Репозиторий с лабораторными работами создан на GitHub и склонирован локально:
 
 ```bash
-git clone https://github.com/<username>/<labs-repo>.git
+git clone https://github.com/jopa-aeoaoo/<labs-repo>.git
 cd <labs-repo>
 ```
 
