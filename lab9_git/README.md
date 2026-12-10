@@ -1,4 +1,7 @@
 # Практическое задание 9. Git
+
+## Начальная настройка репозитория
+
 Настройка Git перед началом работы:
 
 ```bash
@@ -13,15 +16,11 @@ git config --global core.editor nano
 git config --global --list
 ```
 
----
-
-## Начальная настройка репозитория
-
-Репозиторий с лабораторными работами создан на GitHub и склонирован локально:
+Репозиторий создан на GitHub и склонирован локально:
 
 ```bash
-git clone https://github.com/jopa-aeoaoo/<labs-repo>.git
-cd <labs-repo>
+git clone https://github.com/jopa-aeoaoo/9lab.git
+cd 9lab
 ```
 
 Внутри репозитория создана папка для этой работы:
@@ -31,15 +30,23 @@ mkdir lab9_git
 cd lab9_git
 ```
 
+> В репозитории главная ветка называется `main`; в задании она называется
+> `master`. Это одна и та же ветка, поэтому во всех командах ниже используется
+> `main`.
+
 Создан файл `README.md` (этот отчёт), добавлен и закоммичен:
 
 ```bash
 git add README.md
 git commit -m "Add lab9_git README"
-git push -u origin master
+git push -u origin main
+cd ..
 ```
 
-![Начальная настройка](screenshots/01-status.png)
+![Проверка состояния репозитория](screenshots/01-status.png)
+
+Кадр снят после завершения работы: `git status` показывает чистое рабочее
+дерево, а `git log -1` — последний коммит.
 
 ---
 
@@ -54,15 +61,15 @@ git status
 Вывод:
 
 ```text
-On branch master
-Your branch is up to date with 'origin/master'.
+On branch main
+Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
 ```
 
 `git status` показывает:
 
-- текущую ветку (`master`);
+- текущую ветку (`main`);
 - есть ли изменения в рабочем каталоге;
 - есть ли файлы в области подготовленных изменений (stage/index).
 
@@ -72,13 +79,15 @@ nothing to commit, working tree clean
 git log --oneline
 ```
 
-Пример вывода:
+Вывод:
 
 ```text
-2a85d6e Add lab9_git README
+834e264 Add lab9_git README
 ```
 
-Пока в истории один коммит — создание README.
+В самом начале в истории был один коммит — создание README. На скриншоте
+`git log --oneline` показан уже после выполнения всех шагов: видно, как история
+выросла от первого коммита до полного набора изменений.
 
 ![git log](screenshots/02-log.png)
 
@@ -113,7 +122,7 @@ git status
 ```
 
 ```text
-On branch master
+On branch main
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
         lab9_git/sort.c
@@ -126,12 +135,12 @@ nothing added to commit but untracked files present
 ## 5–6. Добавление файла в stage
 
 ```bash
-git add sort.c
+git add lab9_git/sort.c
 git status
 ```
 
 ```text
-On branch master
+On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
         new file:   lab9_git/sort.c
@@ -155,11 +164,11 @@ git status
 ```
 
 ```text
-[master 4c70779] Add bubble sort function
+[main 1af94f7] Add bubble sort function
  1 file changed, 16 insertions(+)
  create mode 100644 lab9_git/sort.c
 
-On branch master
+On branch main
 nothing to commit, working tree clean
 ```
 
@@ -188,7 +197,7 @@ Changes not staged for commit:
 ## 11–12. Индексация изменения
 
 ```bash
-git add sort.c
+git add lab9_git/sort.c
 git status
 ```
 
@@ -221,13 +230,13 @@ git log --oneline
 ```
 
 ```text
-On branch master
+On branch main
 Changes not staged for commit:
         modified:   lab9_git/sort.c
 
-81a08de Add first comment to sort.c
-4c70779 Add bubble sort function
-2a85d6e Add lab9_git README
+87661cb Add first comment to sort.c
+1af94f7 Add bubble sort function
+834e264 Add lab9_git README
 ```
 
 История показывает новый коммит, а `status` — оставшееся незакоммиченное изменение.
@@ -235,29 +244,27 @@ Changes not staged for commit:
 ## 16. Коммит последнего изменения
 
 ```bash
-git add sort.c
+git add lab9_git/sort.c
 git commit -m "Add second comment to sort.c"
 git status
 git log --oneline
 ```
 
 ```text
-On branch master
+On branch main
 nothing to commit, working tree clean
 
-81a08de Add second comment to sort.c
-b84ec11 Add first comment to sort.c
-4c70779 Add bubble sort function
-2a85d6e Add lab9_git README
+d86cb41 Add second comment to sort.c
+87661cb Add first comment to sort.c
+1af94f7 Add bubble sort function
+834e264 Add lab9_git README
 ```
 
 ## 17. Отправка на GitHub
 
 ```bash
-git push -u origin master
+git push -u origin main
 ```
-
-![git push](screenshots/04-branches.png)
 
 ---
 
@@ -271,7 +278,7 @@ git branch
 ```
 
 ```text
-* master
+* main
   mybranch
 ```
 
@@ -310,8 +317,8 @@ mybranch
 ## 6–7. Файл `file1.txt`
 
 ```bash
-echo "Никита" > file1.txt
-git add file1.txt
+echo "Никита" > lab9_git/file1.txt
+git add lab9_git/file1.txt
 git commit -m "Add file1.txt with student name"
 ```
 
@@ -322,36 +329,36 @@ git log --oneline --graph
 ```
 
 ```text
-* f08d73d Add file1.txt with student name
-* 81a08de Add second comment to sort.c
-* b84ec11 Add first comment to sort.c
-* 4c70779 Add bubble sort function
-* 2a85d6e Add lab9_git README
+* d01d6c9 Add file1.txt with student name
+* d86cb41 Add second comment to sort.c
+* 87661cb Add first comment to sort.c
+* 1af94f7 Add bubble sort function
+* 834e264 Add lab9_git README
 ```
 
 Ветка `mybranch` указывает на новый коммит.
 
-## 9–10. Возврат в `master`
+## 9–10. Возврат в `main`
 
 ```bash
-git switch master
+git switch main
 git log --oneline --graph
 ```
 
 ```text
-* 81a08de Add second comment to sort.c
-* b84ec11 Add first comment to sort.c
-* 4c70779 Add bubble sort function
-* 2a85d6e Add lab9_git README
+* d86cb41 Add second comment to sort.c
+* 87661cb Add first comment to sort.c
+* 1af94f7 Add bubble sort function
+* 834e264 Add lab9_git README
 ```
 
 Коммита с `file1.txt` здесь нет — он остался в `mybranch`. Ветки разошлись.
 
-## 11. Новый файл в `master`
+## 11. Новый файл в `main`
 
 ```bash
-echo "Второй файл: создан в главной ветке." > file2.txt
-git add file2.txt
+echo "Второй файл: создан в главной ветке." > lab9_git/file2.txt
+git add lab9_git/file2.txt
 git commit -m "Add file2.txt in main branch"
 ```
 
@@ -362,13 +369,13 @@ git log --oneline --graph --all
 ```
 
 ```text
-* 49ca650 Add file2.txt in main branch
-| * f08d73d Add file1.txt with student name
+* 295c1f3 Add file2.txt in main branch
+| * d01d6c9 Add file1.txt with student name
 |/
-* 81a08de Add second comment to sort.c
-* b84ec11 Add first comment to sort.c
-* 4c70779 Add bubble sort function
-* 2a85d6e Add lab9_git README
+* d86cb41 Add second comment to sort.c
+* 87661cb Add first comment to sort.c
+* 1af94f7 Add bubble sort function
+* 834e264 Add lab9_git README
 ```
 
 Видно, что у веток разные коммиты после общего предка.
@@ -376,7 +383,7 @@ git log --oneline --graph --all
 ![История всех веток](screenshots/12-log-graph.png)
 
 На скриншоте — `git log --oneline --graph --all`: видно, что после общего
-коммита история расходится на две линии (`master` и `mybranch`), а затем
+коммита история расходится на две линии (`main` и `mybranch`), а затем
 каждая ветка продолжается своим коммитом.
 
 ## 13–14. Переключение обратно на `mybranch`
@@ -386,19 +393,25 @@ git switch mybranch
 ls
 ```
 
-`file2.txt` в этой ветке отсутствует: файл существует только в `master`.
+`file2.txt` в этой ветке отсутствует: файл существует только в `main`.
 
 ## 15. Сравнение веток
 
 ```bash
-git diff mybranch master
+git diff --stat mybranch main
+git diff mybranch main -- lab9_git/file2.txt
 ```
 
-Команда показывает разницу между содержимым веток:
+Первая команда показывает, какие файлы отличаются, вторая — конкретную
+разницу по `file2.txt`:
 
 ```diff
 diff --git a/lab9_git/file2.txt b/lab9_git/file2.txt
 new file mode 100644
+index 0000000..4b2fc54
+--- /dev/null
++++ b/lab9_git/file2.txt
+@@ -0,0 +1 @@
 +Второй файл: создан в главной ветке.
 ```
 
@@ -409,25 +422,31 @@ new file mode 100644
 Создан файл `screenshots.md` с описанием скриншотов:
 
 ```bash
-git add screenshots.md
+git add lab9_git/screenshots.md
 git commit -m "Add screenshots document to mybranch"
 git push -u origin mybranch
 ```
 
 ## 17. Проверка на GitHub
 
-На GitHub появились две ветки: `master` и `mybranch`. Изменения `master` тоже отправлены:
+На GitHub появились две ветки: `main` и `mybranch`. Изменения `main` тоже отправлены:
 
 ```bash
-git switch master
-git push -u origin master
+git switch main
+git push -u origin main
+```
+
+Все ветки сразу отправляются командой:
+
+```bash
+git push -u origin --all
 ```
 
 ![Отправка веток на GitHub](screenshots/13-push.png)
 
-На скриншоте — вывод `git push -u origin mybranch` и `git push -u origin master`:
-видно, что Git создаёт удалённые ветки и связывает их с локальными
-(`branch 'mybranch' set up to track 'origin/mybranch'`).
+На скриншоте — вывод `git push -u origin --all`: Git создаёт удалённые ветки
+и связывает их с локальными (`branch 'mybranch' set up to track
+'origin/mybranch'`).
 
 ![Ветки на GitHub](screenshots/04-branches.png)
 
@@ -454,18 +473,26 @@ git switch mybranch
 git diff
 ```
 
+Фрагмент вывода (добавление `main()`):
+
 ```diff
-diff --git a/lab9_git/sort.c b/lab9_git/sort.c
-index ...
---- a/lab9_git/sort.c
-+++ b/lab9_git/sort.c
-@@
-+ #include <stdio.h>
-+ int main(void)
-+ {
-+     int a[] = {4, 2, 0, 7, 1};
-+     ...
-+ }
+@@ -16,6 +18,16 @@ void bubble_sort(int *a, int n)
+     }
+ }
+ 
++int main(void)
++{
++    int a[] = {4, 2, 0, 7, 1};
++    int n = (int)(sizeof(a) / sizeof(a[0]));
++
++    bubble_sort(a, n);
++
++    for (int i = 0; i < n; i++)
++        printf("%d ", a[i]);
++    printf("\n");
++
++    return 0;
++}
 ```
 
 `git diff` показывает разницу между **рабочим каталогом** и **индексом**.
@@ -481,7 +508,7 @@ git diff --staged
 ## 5–7. Индексация и просмотр diff
 
 ```bash
-git add sort.c
+git add lab9_git/sort.c
 git diff
 git diff --staged
 ```
@@ -528,7 +555,7 @@ Changes not staged for commit:
 Файл показан дважды: один раз — версия в индексе, второй — версия в рабочем каталоге.
 
 ```bash
-git restore --staged sort.c
+git restore --staged lab9_git/sort.c
 git status
 ```
 
@@ -543,7 +570,7 @@ git status
 ## 15–16. Коммит
 
 ```bash
-git add sort.c
+git add lab9_git/sort.c
 git commit -m "Add main to sort.c"
 git log --oneline
 ```
@@ -557,7 +584,7 @@ printf("hello git\n");
 ```
 
 ```bash
-cat sort.c
+cat lab9_git/sort.c
 git status
 ```
 
@@ -566,14 +593,12 @@ git status
 ## 20–22. Отмена изменений в рабочем каталоге
 
 ```bash
-git restore sort.c
-cat sort.c
+git restore lab9_git/sort.c
+cat lab9_git/sort.c
 git status
 ```
 
-`git restore sort.c` **отбрасывает** изменения в рабочем каталоге и возвращает версию из индекса. Строка `printf("hello git\n");` исчезает, `status` снова чистый.
-
-![git restore](screenshots/07-ff-merge.png)
+`git restore lab9_git/sort.c` **отбрасывает** изменения в рабочем каталоге и возвращает версию из индекса. Строка `printf("hello git\n");` исчезает, `status` снова чистый.
 
 ## 23. Отправка ветки
 
@@ -588,13 +613,13 @@ git push -u origin mybranch
 ## 1–2. Файл `greeting.txt`
 
 ```bash
-git switch master
-touch greeting.txt
-git add greeting.txt
+git switch main
+touch lab9_git/greeting.txt
+git add lab9_git/greeting.txt
 git commit -m "Add file greeting.txt"
 
-echo "hello" > greeting.txt
-git add greeting.txt
+echo "hello" > lab9_git/greeting.txt
+git add lab9_git/greeting.txt
 git commit -m "Add content to greeting.txt"
 ```
 
@@ -614,8 +639,8 @@ nothing to commit, working tree clean
 ## 6–7. Верхний регистр и коммит
 
 ```bash
-echo "HELLO" > greeting.txt
-git add greeting.txt
+echo "HELLO" > lab9_git/greeting.txt
+git add lab9_git/greeting.txt
 git commit -m "Uppercase greeting"
 ```
 
@@ -628,19 +653,19 @@ git log --oneline --graph --all
 
 ```text
   feature/uppercase
-* master
+* main
 
-* 4b9eec7 Uppercase greeting
-* bb4162e Add content to greeting.txt
-* fb03e8f Add file greeting.txt
+* eba2af5 Uppercase greeting
+* 441d205 Add content to greeting.txt
+* e759bde Add file greeting.txt
 ...
 ```
 
-## 10–12. Возврат в `master` и сравнение
+## 10–12. Возврат в `main` и сравнение
 
 ```bash
-git switch master
-cat greeting.txt
+git switch main
+cat lab9_git/greeting.txt
 ```
 
 ```text
@@ -648,7 +673,7 @@ hello
 ```
 
 ```bash
-git diff master feature/uppercase
+git diff main feature/uppercase
 ```
 
 ```diff
@@ -660,11 +685,11 @@ git diff master feature/uppercase
 
 ```bash
 git merge feature/uppercase
-cat greeting.txt
+cat lab9_git/greeting.txt
 ```
 
 ```text
-Updating bb4162e..4b9eec7
+Updating 441d205..eba2af5
 Fast-forward
  greeting.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
@@ -672,7 +697,9 @@ Fast-forward
 HELLO
 ```
 
-Fast-forward возможен потому, что `master` не менялся после создания ветки: Git просто передвигает указатель вперёд.
+![Fast-forward слияние](screenshots/07-ff-merge.png)
+
+Fast-forward возможен потому, что `main` не менялся после создания ветки: Git просто передвигает указатель вперёд.
 
 ## 15. Удаление ветки
 
@@ -680,22 +707,22 @@ Fast-forward возможен потому, что `master` не менялся 
 git branch -d feature/uppercase
 ```
 
-## 16–17. Слияние `mybranch` в `master`
+## 16–17. Слияние `mybranch` в `main`
 
 ```bash
 git merge mybranch
 git log --oneline --graph --all
 ```
 
-Так как `master` и `mybranch` разошлись, создаётся **merge-коммит**:
+Так как `main` и `mybranch` разошлись, создаётся **merge-коммит**:
 
 ```text
-*   29fe925 Merge branch 'mybranch'
+*   6ea8c89 Merge branch 'mybranch'
 |\
-| * 782f732 Add main to sort.c
-| * eefd784 Add screenshots document to mybranch
-| * f08d73d Add file1.txt with student name
-* | 4b9eec7 Uppercase greeting
+| * b2b78a0 Add main to sort.c
+| * 930b7a8 Add screenshots document to mybranch
+| * d01d6c9 Add file1.txt with student name
+* | eba2af5 Uppercase greeting
 ...
 ```
 
@@ -715,7 +742,7 @@ git log --oneline --graph --all
 ## 18–19. Отправка
 
 ```bash
-git push -u origin master
+git push -u origin main
 ```
 
 Документ с результатами (`README.md` и `screenshots.md`) также отправлен на GitHub.
@@ -728,17 +755,17 @@ git push -u origin master
 
 ```bash
 git switch -c branch1
-echo "This is a relevant fact" > file.txt
-git add file.txt
+echo "This is a relevant fact" > lab9_git/file.txt
+git add lab9_git/file.txt
 git commit -m "Add relevant fact in branch1"
 ```
 
-## 4–5. Другой текст в `master`
+## 4–5. Другой текст в `main`
 
 ```bash
-git switch master
-echo "This is an indispensable truth!" > file.txt
-git add file.txt
+git switch main
+echo "This is an indispensable truth!" > lab9_git/file.txt
+git add lab9_git/file.txt
 git commit -m "Add indispensable truth in master"
 ```
 
@@ -749,10 +776,10 @@ git log --oneline --graph --all
 ```
 
 ```text
-* 75e2d7f Add indispensable truth in master
-| * d4b18dc Add relevant fact in branch1
+* 82937ee Add indispensable truth in master
+| * 2655141 Add relevant fact in branch1
 |/
-* 29fe925 Merge branch 'mybranch'
+* 6ea8c89 Merge branch 'mybranch'
 ...
 ```
 
@@ -776,7 +803,7 @@ Unmerged paths:
 ## 9. Содержимое файла с маркерами
 
 ```bash
-cat file.txt
+cat lab9_git/file.txt
 ```
 
 ```text
@@ -787,7 +814,7 @@ This is a relevant fact
 >>>>>>> branch1
 ```
 
-- `<<<<<<< HEAD` — версия текущей ветки (`master`);
+- `<<<<<<< HEAD` — версия текущей ветки (`main`);
 - `=======` — разделитель;
 - `>>>>>>> branch1` — версия сливаемой ветки.
 
@@ -799,7 +826,7 @@ This is an indispensable truth!
 ```
 
 ```bash
-git add file.txt
+git add lab9_git/file.txt
 git commit -m "Merge branch1: resolve conflict in file.txt"
 ```
 
@@ -807,7 +834,7 @@ git commit -m "Merge branch1: resolve conflict in file.txt"
 
 ```bash
 git log --oneline --graph
-git push origin master
+git push origin main
 ```
 
 ![Конфликт в file.txt](screenshots/08-conflict-file.png)
@@ -819,13 +846,13 @@ git push origin master
 ## 1–2. Базовый файл
 
 ```bash
-cat > mergesort.py <<'EOF'
+cat > lab9_git/mergesort.py <<'EOF'
 def merge_sort(m):
     """Sort list m, using merge sort"""
     return m.sort()  # TODO: Replace with actual implementation
 EOF
 
-git add mergesort.py
+git add lab9_git/mergesort.py
 git commit -m "Add mergesort.py base"
 ```
 
@@ -838,20 +865,20 @@ git switch -c Mergesort-Impl
 Содержимое `mergesort.py` заменено на код из `righty.py` (функции `merge_sort2` и `merge_sort4`).
 
 ```bash
-git add mergesort.py
+git add lab9_git/mergesort.py
 git commit -m "Implement merge sort (righty version)"
 ```
 
-## 6–7. lefty-версия в `master`
+## 6–7. lefty-версия в `main`
 
 ```bash
-git switch master
+git switch main
 ```
 
 Содержимое заменено на код из `lefty.py`.
 
 ```bash
-git add mergesort.py
+git add lab9_git/mergesort.py
 git commit -m "Implement merge sort (lefty version)"
 ```
 
@@ -863,13 +890,13 @@ git branch
 ```
 
 ```text
-* 35c184a Implement merge sort (lefty version)
-| * c43d8f0 Implement merge sort (righty version)
+* 2fab0ca Implement merge sort (lefty version)
+| * 9a93537 Implement merge sort (righty version)
 |/
-* ef18bd6 Add mergesort.py base
+* 6546852 Add mergesort.py base
 
   Mergesort-Impl
-* master
+* main
 ```
 
 ## 10. Слияние и конфликт
@@ -899,7 +926,7 @@ if __name__ == "__main__":
 Проверка:
 
 ```bash
-python3 mergesort.py
+python3 lab9_git/mergesort.py
 ```
 
 ```text
@@ -917,7 +944,7 @@ python3 mergesort.py
 Фиксация разрешения конфликта:
 
 ```bash
-git add mergesort.py
+git add lab9_git/mergesort.py
 git commit -m "Merge Mergesort-Impl: resolve conflict in mergesort.py"
 ```
 
@@ -925,7 +952,7 @@ git commit -m "Merge Mergesort-Impl: resolve conflict in mergesort.py"
 
 ```bash
 git log --oneline --graph --all
-git push origin master
+git push origin main
 git push origin --all
 ```
 
@@ -935,39 +962,39 @@ git push origin --all
 
 # Итоговая история
 
-Пример итоговой истории:
+Итоговая история:
 
 ```bash
 git log --oneline --graph --all
 ```
 
 ```text
-* 059d91e Document all lab steps in README
-*   f7da74a Merge Mergesort-Impl: resolve conflict in mergesort.py
+* 2014529 Document all lab steps in README
+*   6b3313b Merge Mergesort-Impl: resolve conflict in mergesort.py
 |\
-| * c43d8f0 Implement merge sort (righty version)
-* | 35c184a Implement merge sort (lefty version)
+| * 9a93537 Implement merge sort (righty version)
+* | 2fab0ca Implement merge sort (lefty version)
 |/
-* ef18bd6 Add mergesort.py base
-*   2553d7c Merge branch1: resolve conflict in file.txt
+* 6546852 Add mergesort.py base
+*   de1066d Merge branch1: resolve conflict in file.txt
 |\
-| * d4b18dc Add relevant fact in branch1
-* | 75e2d7f Add indispensable truth in master
+| * 2655141 Add relevant fact in branch1
+* | 82937ee Add indispensable truth in master
 |/
-*   29fe925 Merge branch 'mybranch'
+*   6ea8c89 Merge branch 'mybranch'
 |\
-| * 782f732 Add main to sort.c
-| * eefd784 Add screenshots document to mybranch
-| * f08d73d Add file1.txt with student name
-* | 4b9eec7 Uppercase greeting
-* | bb4162e Add content to greeting.txt
-* | fb03e8f Add file greeting.txt
-* | 49ca650 Add file2.txt in main branch
+| * b2b78a0 Add main to sort.c
+| * 930b7a8 Add screenshots document to mybranch
+| * d01d6c9 Add file1.txt with student name
+* | eba2af5 Uppercase greeting
+* | 441d205 Add content to greeting.txt
+* | e759bde Add file greeting.txt
+* | 295c1f3 Add file2.txt in main branch
 |/
-* 81a08de Add second comment to sort.c
-* b84ec11 Add first comment to sort.c
-* 4c70779 Add bubble sort function
-* 2a85d6e Add lab9_git README
+* d86cb41 Add second comment to sort.c
+* 87661cb Add first comment to sort.c
+* 1af94f7 Add bubble sort function
+* 834e264 Add lab9_git README
 ```
 
 ![Итоговая история](screenshots/10-final-log.png)
@@ -978,21 +1005,21 @@ git log --oneline --graph --all
 
 | Файл | Что должно быть видно |
 |------|-----------------------|
-| `screenshots/01-status.png` | `git status`, настройка репозитория, первый коммит README |
-| `screenshots/02-log.png` | `git log` и начальное состояние |
+| `screenshots/01-status.png` | итоговый `git status` и последний коммит |
+| `screenshots/02-log.png` | полный `git log --oneline` |
 | `screenshots/03-sort.png` | `sort.c`, `git status`, изменения файла |
 | `screenshots/03-sort-2.png` | `git log --oneline -- lab9_git/sort.c` — история файла |
-| `screenshots/04-branches.png` | страница GitHub с ветками `master`, `mybranch`, `branch1`, `Mergesort-Impl` |
-| `screenshots/05-files.png` | `file1.txt`, `file2.txt`, `git diff mybranch master` |
-| `screenshots/06-diff-staged.png` | `git diff`, `git diff --staged` до и после `git add` |
-| `screenshots/07-ff-merge.png` | `git restore sort.c`, fast-forward merge, `cat greeting.txt` |
+| `screenshots/04-branches.png` | страница GitHub с ветками после `git push --all` |
+| `screenshots/05-files.png` | `file1.txt`, `file2.txt`, `git diff --stat mybranch main`, diff по `file2.txt` |
+| `screenshots/06-diff-staged.png` | `git diff`, `git add`, `git diff --staged`, `git restore` |
+| `screenshots/07-ff-merge.png` | fast-forward merge и `cat greeting.txt` |
 | `screenshots/08-conflict-file.png` | конфликт в `file.txt`, маркеры и разрешение |
 | `screenshots/09-conflict-mergesort.png` | конфликт в `mergesort.py`, маркеры и разрешение |
 | `screenshots/10-final-log.png` | итоговый `git log --oneline --graph --all` |
 | `screenshots/11-branch-create.png` | `git branch mybranch`, `git branch`, `git switch mybranch`, `git branch --show-current` |
 | `screenshots/12-log-graph.png` | `git log --oneline --graph --all` — история разошлась на две ветки |
-| `screenshots/13-push.png` | `git push -u origin mybranch` и `git push -u origin master` |
-| `screenshots/14-restore-staged.png` | `git status` с файлом дважды, `git restore --staged sort.c`, `git status` |
+| `screenshots/13-push.png` | `git push -u origin --all` |
+| `screenshots/14-restore-staged.png` | `git restore --staged sort.c` и `git status` |
 | `screenshots/15-merge-commit.png` | `git merge mybranch` и merge-коммит `Merge branch 'mybranch'` |
 | `screenshots/15-merge-message.png` | файл `.git/MERGE_MSG` с текстом сообщения merge-коммита |
 | `screenshots/16-mergesort-run.png` | `python3 mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]` |
