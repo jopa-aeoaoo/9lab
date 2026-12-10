@@ -1019,10 +1019,10 @@ git log --oneline --graph --all
 | `screenshots/11-branch-create.png` | `git branch mybranch`, `git branch`, `git switch mybranch`, `git branch --show-current` |
 | `screenshots/12-log-graph.png` | `git log --oneline --graph --all` — история разошлась на две ветки |
 | `screenshots/13-push.png` | `git push -u origin --all` |
-| `screenshots/14-restore-staged.png` | `git restore --staged sort.c` и `git status` |
+| `screenshots/14-restore-staged.png` | `git restore --staged lab9_git/sort.c` и `git status` |
 | `screenshots/15-merge-commit.png` | `git merge mybranch` и merge-коммит `Merge branch 'mybranch'` |
 | `screenshots/15-merge-message.png` | файл `.git/MERGE_MSG` с текстом сообщения merge-коммита |
-| `screenshots/16-mergesort-run.png` | `python3 mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]` |
+| `screenshots/16-mergesort-run.png` | `python3 lab9_git/mergesort.py` → `[1, 2, 3]` и `[0, 1, 2, 3, 4, 7]` |
 
 Всего 18 кадров (у шагов 3 и 15 — по два скриншота). Каждый покрывает один
 логический шаг задания; на скриншоте должны быть видны и сама команда,
@@ -1041,4 +1041,4 @@ git log --oneline --graph --all
 - разрешение конфликтов слияния вручную;
 - отправка изменений и веток на GitHub.
 
-Все действия выполнены в папке `lab9_git`; отчёт и скриншоты находятся в этой же папке.
+Все действия выполнены в репозитории `9lab`; файлы работы, отчёт и скриншоты лежат в папке `lab9_git`.
