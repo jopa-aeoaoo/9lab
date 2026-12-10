@@ -1,7 +1,9 @@
 /*
- * sort.c — функция сортировки пузырьком.
- * Практическое задание 9, оценка 3.
+ * sort.c — сортировка пузырьком и демонстрация работы.
+ * Практическое задание 9, оценка 4.
  */
+
+#include <stdio.h>
 
 void bubble_sort(int *a, int n)
 {
@@ -16,6 +18,16 @@ void bubble_sort(int *a, int n)
     }
 }
 
-/* Первое изменение: добавлен комментарий. */
+int main(void)
+{
+    int a[] = {4, 2, 0, 7};
+    int n = (int)(sizeof(a) / sizeof(a[0]));
 
-/* Второе изменение: ещё один комментарий. */
+    bubble_sort(a, n);
+
+    for (int i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+
+    return 0;
+}
